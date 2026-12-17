@@ -59,7 +59,7 @@ class LichTiem:
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
         # HOAN_THIEN
-        if self._lam_lai.is_empty():
+        if self._lich_su.is_empty():
             return None
         t=self._lich_su.pop()
         if t[0] == "dat":
