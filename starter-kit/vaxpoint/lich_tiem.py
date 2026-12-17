@@ -82,3 +82,4 @@ class LichTiem:
             self.ds_tiem.pop(t[2])
         self._lich_su.push(t)
         return t[1]
+ 

@@ -6,10 +6,23 @@ from hang_doi import LinkedQueue
 
 
 def test_roi_khach_tiem_cuoi_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    q.enqueue("KT-111")
+    q.enqueue("KT-222")
+    q.enqueue("KT-333")
+
+    assert q.roi_hang("KT-333") is True
+    q.enqueue("KT-444")
+
+    assert q.to_list() == ["KT-111", "KT-222", "KT-444"]
+    assert q.size() == 3
 
 
 def test_roi_khach_tiem_dau_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    q.enqueue("KT-111")
+    q.enqueue("KT-222")
+
+    assert q.roi_hang("KT-111") is True
+    assert q.dequeue() == "KT-222"
+    assert q.is_empty() is True
