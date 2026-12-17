@@ -5,7 +5,9 @@ def tong_lieu(ds_lieu):
     """Tổng số liều trong list ds_lieu, tính bằng đệ quy.
     Ví dụ: tong_lieu([2, 3, 1]) trả 6; tong_lieu([]) trả 0."""
     # HOAN_THIEN
-    pass
+    if len(ds_lieu) == 0:
+        return 0
+    return ds_lieu[0] + tong_lieu(ds_lieu[1:])
 
 
 def la_doi_xung(ma):

@@ -38,6 +38,7 @@ class LichTiem:
         Dòng HOAN_THIEN bên dưới thuộc Mục 4.4: xoá hết các thao tác đang chờ làm lại."""
         self.ds_tiem.append(ma_tiem)
         self._lich_su.push(("dat", ma_tiem))
+        self._lam_lai=ArrayStack()
         # HOAN_THIEN (Mục 4.4)
 
     def huy_tiem(self, ma_tiem):
@@ -45,17 +46,39 @@ class LichTiem:
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
         # HOAN_THIEN
-        pass
+        if ma_tiem not in self.ds_tiem:
+            return False
+        vi_tri=self.ds_tiem.index(ma_tiem)
+        self.ds_tiem.pop(vi_tri)
+        self._lich_su.push(("huy",ma_tiem,vi_tri))
+        self._lam_lai=ArrayStack()
+        return True
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã tiêm chủng.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
         # HOAN_THIEN
-        pass
+        if self._lam_lai.is_empty():
+            return None
+        t=self._lich_su.pop()
+        if t[0] == "dat":
+            self.ds_tiem.pop()
+        else:
+            self.ds_tiem.insert(t[2],t[1])
+        self._lam_lai.push(t)
+        return t[1]
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tiem (không gọi dat_tiem, huy_tiem),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã tiêm chủng. _lam_lai rỗng thì trả None."""
         # HOAN_THIEN
-        pass
+        if self._lam_lai.is_empty():
+            return None
+        t=self._lam_lai.pop()
+        if t[0]=="dat":
+            self.ds_tiem.append(t[1])
+        else:
+            self.ds_tiem.pop(t[2])
+        self._lich_su.push(t)
+        return t[1]
